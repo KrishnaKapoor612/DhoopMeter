@@ -1,0 +1,40 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.aws-sam/
+build/
+dist/
+# Secrets
+.env
+.env.*
+!.env.example
+.aws/
+certs/
+**/certs/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+# Local data / generated results
+datasets/*.json
+datasets/*.csv
+weather.json
+air_quality.json
+shadow.json
+*.bak
+*.zip
+*.log
+# IDE/OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+infrastructure/lambda_src/
+test-results/
+playwright-report/
