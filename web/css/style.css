@@ -1,0 +1,3032 @@
+*{box-sizing:border-box}body{margin:0;background:#f8f4e9;color:#273c33;font:16px system-ui,sans-serif}main{max-width:780px;margin:auto;padding:25px 22px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfdfd0;padding-bottom:20px}.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.brand small{display:block;font-size:9px;letter-spacing:1.7px;color:#67766b}button{font:inherit;cursor:pointer;border:1px solid #d4d9cd;border-radius:14px;background:#fffdf7;color:#273c33;padding:13px;min-height:48px}button.active{outline:2px solid #426d52;background:#e2eddf}button:focus-visible{outline:3px solid #263f90}.intro{padding:24px 0 10px}.intro span,small{font-size:11px;letter-spacing:1px;font-weight:700}h1{font-family:Georgia,serif;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:12px 0}p{color:#546459}section{margin:22px 0}.hero{background:#dcebd8;border:1px solid #b5d0b1;border-radius:26px;padding:26px}.hero.WAIT{background:#fae8bd;border-color:#d9b965}.hero.SKIP{background:#f5dcd4;border-color:#d7a89a}.tag{font-weight:800;letter-spacing:2px;font-size:13px}h2{font-size:clamp(24px,5vw,36px);line-height:1.15;margin:12px 0 24px}.finish{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #0002;padding-top:18px;gap:10px}.finish strong{display:block;font-size:32px}.finish span{font-size:13px}.choices,.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metrics{grid-template-columns:repeat(2,1fr)}.metric,.panel{background:#fffdf7;border:1px solid #e3e2d5;border-radius:18px;padding:18px}.metric strong{display:block;font-size:25px;margin-top:8px}h3{font-size:18px;margin-bottom:12px}#warning{background:#fae8bd;padding:15px;border-radius:12px;color:#69470c}details{margin-top:20px;font-size:13px}footer{border-top:1px solid #deded0;padding:18px 0;color:#67766b;font-size:12px}#status{display:block;margin-top:8px} @media(max-width:420px){main{padding:16px}.choices button{padding:8px;font-size:13px}.hero{padding:19px}}
+#simulationPanel[hidden] {
+    display: none !important;
+}
+
+#bestWindow {
+    background: #e3eddf;
+    color: #315a3d;
+    padding: 16px;
+    border-radius: 14px;
+    font-weight: 600;
+    margin: 14px 0;
+}
+
+#weeklyPlanner {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(125px, 1fr)
+    );
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.forecast-day {
+    padding: 12px;
+    border-radius: 12px;
+    background: #f5f2eb;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.forecast-day.GO {
+    background: #e3eddf;
+    color: #315a3d;
+}
+
+.forecast-day.SKIP {
+    background: #f7e3df;
+    color: #9a4035;
+}
+
+.forecast-day.UNKNOWN {
+    background: #eeeae1;
+    color: #756e60;
+}
+
+.hourly-row {
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+}
+
+#forecastNote {
+    font-size: 12px;
+    opacity: .8;
+}
+
+
+#demoToggle {
+    font-size: 12px;
+    white-space: nowrap;
+    padding: 9px 12px;
+    border-radius: 9px;
+}
+
+#demoToggle[aria-pressed="true"] {
+    background: #315a3d;
+    color: white;
+    border-color: #315a3d;
+}
+
+#forecastPanel[hidden],
+#simulationPanel[hidden] {
+    display: none !important;
+}
+
+header {
+    gap: 8px;
+}
+
+
+#aiPanel {
+    margin-top: 20px;
+    padding: 18px;
+}
+
+.ai-sub {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+#chatMessages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 12px 0;
+}
+
+.ai-message {
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    max-width: 90%;
+}
+
+.bot-message {
+    background: #e0ead9;
+    color: #284c37;
+    align-self: flex-start;
+}
+
+.user-message {
+    background: #fffdf7;
+    border: 1px solid #d9dacd;
+    align-self: flex-end;
+}
+
+.error-message {
+    background: #f2dcd5;
+    color: #963d34;
+}
+
+#chatForm {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+#chatInput {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d9dacd;
+    border-radius: 10px;
+    background: #fffdf7;
+}
+
+#chatSend {
+    background: #315a3d;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 15px;
+}
+
+.ai-listen {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+
+#chatLauncher {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: none;
+    background: #315a3d;
+    color: white;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+
+#aiPanel.chat-popup {
+    position: fixed;
+    right: 24px;
+    bottom: 96px;
+    width: min(390px, calc(100vw - 48px));
+    max-height: calc(100dvh - 120px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    margin: 0;
+    padding: 18px;
+    border-radius: 20px;
+    background: #faf8f0;
+    box-shadow: 0 12px 40px rgba(0,0,0,.18);
+    z-index: 9998;
+}
+
+#aiPanel[hidden],
+#chatLauncher[hidden] {
+    display: none !important;
+}
+
+#chatClose {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 22px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#chatMessages {
+    max-height: 290px;
+    min-height: 120px;
+    overflow-y: auto;
+}
+
+#chatInput {
+    width: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+#micBtn {
+    padding: 8px;
+    background: #e0ead9;
+    border-radius: 10px;
+    border: 1px solid #c8d7c3;
+    cursor: pointer;
+}
+
+#micBtn.recording {
+    background: #f8d8d8;
+    border-color: #c74747;
+    animation: micPulse 1s infinite;
+}
+
+@keyframes micPulse {
+    50% { opacity: .5; }
+}
+
+.ai-listen {
+    color: #315a3d;
+    border: 1px solid #c8d7c3;
+    background: #fffdf7;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    #aiPanel.chat-popup {
+        right: 12px;
+        width: calc(100vw - 24px);
+    }
+}
+
+
+#laundryPanel {
+    padding: 20px;
+    margin-top: 18px;
+}
+
+#laundryContent {
+    text-align: center;
+}
+
+.laundry-circle {
+    width: 155px;
+    height: 155px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: conic-gradient(
+        #527d50 var(--progress),
+        #dce6d5 0
+    );
+    display: grid;
+    place-items: center;
+}
+
+.laundry-inner {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #faf8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.laundry-inner strong {
+    font-size: 36px;
+    color: #315a3d;
+}
+
+#startLaundry,
+#finishLaundry {
+    background: #315a3d;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+#cancelLaundry {
+    background: transparent;
+    padding: 12px;
+    cursor: pointer;
+}
+
+#laundryContent > small {
+    display: block;
+    margin-top: 10px;
+    opacity: .7;
+}
+
+#laundryWarning:not(:empty) {
+    background: #f5e7c5;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    color: #846124;
+}
+
+
+.laundry-circle {
+    width: 220px;
+    height: 220px;
+    margin: 24px auto;
+}
+
+.laundry-inner {
+    width: 200px;
+    height: 200px;
+    gap: 8px;
+}
+
+.laundry-inner .running-clock {
+    font-size: 34px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    color: #315a3d;
+}
+
+.laundry-inner small {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #647464;
+}
+
+.laundry-time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.laundry-time-grid > div {
+    background: #fffdf7;
+    border: 1px solid #dce4d5;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.laundry-time-grid small {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.laundry-time-grid strong {
+    font-size: 20px;
+    color: #315a3d;
+    font-variant-numeric: tabular-nums;
+}
+
+
+#cloudControls {
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid #c8d7c3;
+    background: #edf2e7;
+    border-radius: 12px;
+}
+
+.cloud-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #315a3d;
+    margin-bottom: 12px;
+}
+
+#cloudPublish {
+    background: #315a3d;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 9px;
+    width: 100%;
+    cursor: pointer;
+}
+
+#cloudPublish:disabled {
+    opacity: .6;
+}
+
+#cloudStatus {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.cloud-success {
+    color: #315a3d;
+    background: #dce9d6;
+    padding: 8px;
+    margin: 5px 0;
+    font-size: 11px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+
+#analyticsPanel {
+    padding: 18px;
+    margin-top: 18px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.analytics-grid > div {
+    padding: 15px;
+    border: 1px solid #dce4d5;
+    background: #fffdf7;
+    border-radius: 10px;
+}
+
+.analytics-grid small {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.analytics-grid strong {
+    font-size: 24px;
+    color: #315a3d;
+}
+
+.analytics-row {
+    display: grid;
+    grid-template-columns: 75px 1fr 25px;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    font-size: 12px;
+}
+
+.analytics-track {
+    height: 10px;
+    background: #e0e8da;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.analytics-track > div {
+    height: 100%;
+    background: #527d50;
+    border-radius: 10px;
+}
+
+
+#citySelect {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    background: #fffdf7;
+    border: 1px solid #c8d7c3;
+    border-radius: 10px;
+    color: #315a3d;
+}
+
+#locationPanel[hidden],
+#weatherWarnings[hidden] {
+    display: none !important;
+}
+
+.weather-alert {
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.weather-alert.high {
+    background: #f2dcd5;
+    color: #963d34;
+}
+
+.weather-alert.medium {
+    background: #f5e7c5;
+    color: #846124;
+}
+
+.weather-alert.info {
+    background: #e8ece4;
+    color: #516454;
+}
+
+
+#weeklyGraph {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #dce4d5;
+}
+
+.weekly-chart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: end;
+    gap: 12px;
+    height: 190px;
+    margin: 20px 0;
+}
+
+.weekly-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.weekly-bar {
+    width: 75%;
+    min-height: 3px;
+    background: linear-gradient(
+        180deg, #8ba581, #315a3d
+    );
+    border-radius: 6px 6px 0 0;
+    transition: height .4s ease;
+}
+
+.weekly-column strong {
+    color: #315a3d;
+    font-size: 14px;
+}
+
+.weekly-column span {
+    font-size: 11px;
+    color: #647464;
+}
+
+
+#weeklyGraph {
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.weekly-chart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: end;
+    gap: 12px;
+    height: 190px;
+    margin: 20px 0;
+    border-bottom: 1px solid #dce4d5;
+}
+
+.weekly-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.weekly-bar {
+    width: 75%;
+    min-height: 3px;
+    background: linear-gradient(
+        180deg, #8ba581, #315a3d
+    );
+    border-radius: 6px 6px 0 0;
+}
+
+.weekly-column strong {
+    color: #315a3d;
+    font-size: 14px;
+}
+
+.weekly-column span {
+    font-size: 11px;
+    color: #647464;
+}
+
+#demoToggle {
+    display: none !important;
+}
+
+#simulationPanel,
+#forecastPanel,
+#locationPanel,
+#weatherWarnings {
+    display: block !important;
+}
+
+
+/* PREMIUM AI CHAT */
+
+#aiPanel.chat-popup {
+    width: min(440px, calc(100vw - 32px));
+    padding: 22px;
+    border-radius: 24px;
+    background: #faf9f3;
+    box-shadow: 0 16px 60px rgba(30,55,35,.16);
+    transition: width .25s ease;
+}
+
+#aiPanel.chat-popup.expanded {
+    width: min(680px, calc(100vw - 32px));
+}
+
+#aiPanel h3 {
+    font-size: 21px;
+    margin-right: 65px;
+    color: #284c37;
+}
+
+#aiPanel .ai-sub {
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+#chatMessages {
+    height: 340px;
+    max-height: 40vh;
+    padding: 12px 4px;
+    gap: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #b9c9b5 transparent;
+}
+
+#aiPanel.expanded #chatMessages {
+    height: 460px;
+    max-height: 48vh;
+}
+
+.ai-message {
+    padding: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    border-radius: 16px;
+    white-space: pre-wrap;
+}
+
+.bot-message {
+    background: #e4ecde;
+    border-bottom-left-radius: 4px;
+}
+
+.user-message {
+    background: #315a3d;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+#chatForm {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #d7dfd1;
+    border-radius: 18px;
+    background: white;
+}
+
+#chatInput {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 80px;
+    max-height: 150px;
+    padding: 10px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#micBtn, #chatSend {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#micBtn {
+    grid-column: 1;
+    background: #e8efe3;
+    color: #315a3d;
+    border: none;
+}
+
+#chatSend {
+    grid-column: 3;
+    color: white;
+    background: #315a3d;
+    border: none;
+}
+
+#micBtn.recording {
+    background: #c65353;
+    color: white;
+    box-shadow: 0 0 0 5px #f0cccc;
+}
+
+#chatExpand {
+    position: absolute;
+    right: 42px;
+    top: 12px;
+    border: none;
+    background: transparent;
+    color: #315a3d;
+    cursor: pointer;
+}
+
+#chatClose {
+    top: 12px;
+}
+
+.ai-listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+@media (max-width: 480px) {
+    #aiPanel.chat-popup {
+        right: 10px;
+        bottom: 88px;
+        width: calc(100vw - 20px);
+        padding: 16px;
+    }
+
+    #chatMessages {
+        height: 280px;
+    }
+}
+
+
+/* LAUNDRY SUITABILITY SCORE */
+
+#laundryScore {
+    padding: 16px;
+    margin: 16px 0;
+    background: #faf8f0;
+    border: 1px solid #dce4d5;
+    border-radius: 18px;
+}
+
+.score-layout {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.score-gauge {
+    width: 118px;
+    min-width: 118px;
+}
+
+.score-gauge svg {
+    width: 100%;
+    display: block;
+}
+
+.score-description {
+    flex: 1;
+}
+
+.score-description h3 {
+    font-size: 16px;
+    color: #284c37;
+    margin: 0 0 8px;
+}
+
+.score-description strong {
+    font-size: 14px;
+}
+
+.score-description p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.score-description small {
+    font-size: 10px;
+    color: #647464;
+    letter-spacing: 0;
+}
+
+.score-details {
+    border-top: 1px solid #dce4d5;
+    padding-top: 12px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.score-details summary {
+    cursor: pointer;
+    color: #315a3d;
+}
+
+@media (max-width: 400px) {
+    .score-gauge {
+        width: 100px;
+        min-width: 100px;
+    }
+
+    .score-layout {
+        gap: 10px;
+    }
+}
+
+
+/* Hide unnecessary expandable sections */
+
+#forecastPanel details,
+#laundryScore .score-details {
+    display: none !important;
+}
+
+
+#smartAlertPanel {
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.alert-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.alert-header h3 {
+    margin: 0 0 6px;
+    color: #315a3d;
+}
+
+#alertToggle {
+    border-radius: 30px;
+    padding: 9px 16px;
+    background: #e2e5dd;
+    color: #647464;
+}
+
+#alertToggle.enabled {
+    background: #315a3d;
+    color: white;
+}
+
+#alertMessage {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.protection-good {
+    background: #e0ead9;
+    color: #315a3d;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.protection-danger {
+    background: #f2d8ce;
+    color: #9d4537;
+    padding: 15px;
+    border: 1px solid #dbad9f;
+    border-radius: 12px;
+}
+
+.protection-danger strong {
+    font-size: 16px;
+}
+
+.protection-danger button {
+    margin-top: 8px;
+    background: #fff8f2;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+#alertDelivery {
+    display: block;
+    margin-top: 12px;
+    color: #647464;
+}
+
+
+.notification-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.notification-controls button {
+    font-size: 11px;
+    padding: 9px 12px;
+    border-radius: 10px;
+}
+
+#rainDemo {
+    width: 100%;
+    margin-top: 12px;
+    background: #e5edf2;
+    color: #365b70;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.rain-emergency {
+    background: #f5ded8;
+    border: 1px solid #c86b5b;
+    color: #a53e32;
+    padding: 20px;
+    border-radius: 16px;
+    margin: 18px 0;
+    animation: rainAlert 1s ease 3;
+}
+
+.rain-emergency button {
+    margin: 5px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+#ackRain {
+    background: #a53e32;
+    color: white;
+}
+
+@keyframes rainAlert {
+    50% {
+        box-shadow: 0 0 0 5px #eac4bb;
+    }
+}
+
+
+#laundryMap {
+    height: 300px;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 15px;
+    border: 1px solid #dce4d5;
+    background: #e8ecdf;
+    z-index: 1;
+}
+
+#laundryMap .leaflet-popup-content-wrapper {
+    border-radius: 12px;
+}
+
+#laundryMap .leaflet-popup-content {
+    font-family: inherit;
+    color: #315a3d;
+}
+
+
+#locationPanel,
+#locationPanel[hidden],
+#weatherWarnings,
+#weatherWarnings[hidden] {
+    display: block !important;
+}
+
+#laundryMap {
+    display: block !important;
+    height: 320px !important;
+    width: 100%;
+    border-radius: 14px;
+    margin-top: 15px;
+    z-index: 1;
+}
+
+
+#laundryMap {
+    height: 380px !important;
+    width: 100%;
+    cursor: crosshair;
+    border-radius: 16px;
+}
+
+
+#weatherSourcePanel {
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.source-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.source-buttons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    background: #e8ebdf;
+    color: #315a3d;
+}
+
+.source-buttons .selected-source {
+    background: #315a3d;
+    color: white;
+}
+
+#sourceDescription {
+    font-size: 12px;
+    color: #647464;
+    margin-bottom: 0;
+}
+
+#simulationPanel.live-weather-hidden {
+    display: none !important;
+}
+
+
+#authPanel {
+    background: #faf8f0;
+    border: 1px solid #dce4d5;
+    border-radius: 16px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.auth-user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.auth-user strong {
+    display: block;
+    font-size: 14px;
+    color: #315a3d;
+    overflow-wrap: anywhere;
+}
+
+.auth-user small {
+    display: block;
+    margin-top: 5px;
+    color: #647464;
+    font-size: 11px;
+}
+
+#authButton {
+    background: #315a3d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   DHOOPMETER CINEMATIC INTRO
+   ===================================== */
+
+#dhoopIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    overflow: hidden;
+    background: #dce1e2;
+    isolation: isolate;
+    transition: opacity 450ms ease,
+                visibility 450ms ease;
+}
+
+.intro-sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #c8d0d4,
+        #e5e8e7,
+        #f7f3e7
+    );
+}
+
+.intro-sun {
+    position: absolute;
+    top: 9%;
+    right: 12%;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    transform: translate(300px, -250px);
+    opacity: 0;
+}
+
+.intro-sun-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fffbe2 5%,
+        #ffe398 40%,
+        #ffc65d 80%,
+        #efb04c 100%
+    );
+
+    box-shadow:
+        0 0 50px 20px #ffdb8977,
+        0 0 130px 65px #ffdf8055,
+        0 0 240px 100px #ffebad33;
+}
+
+.intro-fog {
+    position: absolute;
+    inset: -40%;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 45%,
+            rgba(255,255,255,0.98),
+            rgba(231,236,237,0.85) 25%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 75% 55%,
+            rgba(255,255,255,0.95),
+            rgba(219,227,230,0.85) 30%,
+            transparent 65%
+        );
+
+    filter: blur(35px);
+    will-change: transform, opacity;
+}
+
+.fog-one {
+    z-index: 2;
+}
+
+.fog-two {
+    z-index: 3;
+    transform: rotate(25deg);
+}
+
+.fog-three {
+    z-index: 4;
+    transform: rotate(-25deg);
+}
+
+.fog-four {
+    z-index: 5;
+    opacity: 0.8;
+}
+
+.intro-content {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90%, 750px);
+    text-align: center;
+    color: #315a3d;
+}
+
+.intro-brand {
+    font-size: 13px;
+    letter-spacing: 7px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.intro-content h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(34px, 6vw, 76px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 0;
+    color: #315a3d;
+}
+
+.intro-content p {
+    color: #65766c;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-top: 22px;
+}
+
+.intro-content small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #65766c;
+    margin-top: 24px;
+}
+
+.intro-loading {
+    height: 2px;
+    width: 100px;
+    background: #bac8bc;
+    margin: 30px auto 0;
+    overflow: hidden;
+}
+
+.intro-loading span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #527d50;
+}
+
+#skipIntro {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    z-index: 20;
+    background: rgba(255,255,255,0.45);
+    border: 1px solid #a7b6aa;
+    border-radius: 30px;
+    padding: 10px 18px;
+    color: #315a3d;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Animation sequence */
+
+.intro-active .intro-sun {
+    animation: dhoopSunArrival
+        1.5s cubic-bezier(.16,1,.3,1)
+        0.7s forwards;
+}
+
+.intro-active .intro-sky {
+    animation: dhoopSkyWarm
+        2s ease 0.9s forwards;
+}
+
+.intro-active .fog-one {
+    animation: dhoopFogLeft
+        2.6s ease 0.7s forwards;
+}
+
+.intro-active .fog-two {
+    animation: dhoopFogRight
+        2.6s ease 0.8s forwards;
+}
+
+.intro-active .fog-three {
+    animation: dhoopFogUp
+        2.6s ease 0.9s forwards;
+}
+
+.intro-active .fog-four {
+    animation: dhoopFogDissolve
+        2.5s ease 0.8s forwards;
+}
+
+.intro-active .intro-content {
+    animation: dhoopTextReveal
+        3.5s ease forwards;
+}
+
+.intro-active .intro-loading span {
+    animation: dhoopLoading
+        3s linear forwards;
+}
+
+#dhoopIntro.intro-exit {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Keyframes */
+
+@keyframes dhoopSunArrival {
+
+    from {
+        opacity: 0;
+        transform: translate(300px,-250px)
+                   scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0,0)
+                   scale(1);
+    }
+}
+
+@keyframes dhoopSkyWarm {
+    to {
+        background: #faf0d8;
+    }
+}
+
+@keyframes dhoopFogLeft {
+    to {
+        transform: translateX(-85%);
+        opacity: 0;
+    }
+}
+
+@keyframes dhoopFogRight {
+    to {
+        transform: translateX(85%) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes dhoopFogUp {
+    to {
+        transform: translateY(-75%) rotate(-25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes dhoopFogDissolve {
+    to {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
+
+@keyframes dhoopTextReveal {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-45%);
+    }
+
+    20%,75% {
+        opacity: 1;
+        transform: translate(-50%,-50%);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-55%);
+    }
+}
+
+@keyframes dhoopLoading {
+    to {
+        width: 100%;
+    }
+}
+
+/* Replay button */
+
+#replayIntro {
+    display: block;
+    margin: 12px auto 25px;
+    padding: 8px 16px;
+    font-size: 11px;
+    color: #647464;
+    border: 1px solid #dce4d5;
+    border-radius: 20px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .intro-sun {
+        width: 100px;
+        height: 100px;
+        top: 12%;
+        right: 8%;
+    }
+
+    .intro-brand {
+        font-size: 11px;
+        letter-spacing: 5px;
+    }
+
+    .intro-content h1 {
+        letter-spacing: -1px;
+    }
+
+    .intro-content p {
+        font-size: 13px;
+    }
+
+    #skipIntro {
+        right: 16px;
+        bottom: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dhoopIntro *,
+    #dhoopIntro {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+
+/* ENHANCED VISIBLE WINTER CLOUDS */
+
+#dhoopIntro .intro-sky {
+    background: linear-gradient(
+        180deg,
+        #a9b8c2,
+        #d4dde2,
+        #edf0ef
+    );
+}
+
+#dhoopIntro .intro-fog {
+    inset: auto;
+    position: absolute;
+    width: 75vw;
+    height: clamp(120px, 25vh, 280px);
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 10%,
+        #edf2f5 60%,
+        #c8d3db 100%
+    );
+
+    border-radius: 200px;
+    filter: blur(5px);
+
+    box-shadow:
+        0 25px 60px #667b8955,
+        inset 0 -20px 40px #aebfc344;
+
+    opacity: 1;
+    transform: none;
+}
+
+#dhoopIntro .intro-fog::before,
+#dhoopIntro .intro-fog::after {
+
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+
+    box-shadow:
+        inset 0 -15px 25px #c0cdd344;
+}
+
+#dhoopIntro .intro-fog::before {
+    width: 45%;
+    height: 155%;
+    bottom: 10%;
+    left: 12%;
+}
+
+#dhoopIntro .intro-fog::after {
+    width: 40%;
+    height: 125%;
+    bottom: 5%;
+    right: 10%;
+}
+
+#dhoopIntro .fog-one {
+    top: 2%;
+    left: -12%;
+    z-index: 3;
+}
+
+#dhoopIntro .fog-two {
+    top: 25%;
+    right: -10%;
+    z-index: 4;
+}
+
+#dhoopIntro .fog-three {
+    top: 48%;
+    left: -10%;
+    z-index: 5;
+}
+
+#dhoopIntro .fog-four {
+    top: 73%;
+    right: -12%;
+    z-index: 6;
+}
+
+#dhoopIntro .intro-sun {
+    z-index: 1;
+    width: clamp(100px, 15vw, 210px);
+    height: clamp(100px, 15vw, 210px);
+}
+
+/* CLEARLY VISIBLE CLOUD MOVEMENT */
+
+#dhoopIntro.intro-active .fog-one {
+    animation: cloudMoveLeft 3.2s ease-in-out 1.2s both;
+}
+
+#dhoopIntro.intro-active .fog-two {
+    animation: cloudMoveRight 3.2s ease-in-out 1.3s both;
+}
+
+#dhoopIntro.intro-active .fog-three {
+    animation: cloudMoveLeft 3.2s ease-in-out 1.4s both;
+}
+
+#dhoopIntro.intro-active .fog-four {
+    animation: cloudMoveRight 3.2s ease-in-out 1.5s both;
+}
+
+@keyframes cloudMoveLeft {
+    0%, 10% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translateX(-125%);
+        opacity: 0;
+    }
+}
+
+@keyframes cloudMoveRight {
+    0%, 10% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translateX(125%);
+        opacity: 0;
+    }
+}
+
+#dhoopIntro.intro-active .intro-sun {
+    animation: dhoopSunArrival
+        1.6s cubic-bezier(.16,1,.3,1)
+        0.6s forwards;
+}
+
+#dhoopIntro.intro-active .intro-content {
+    animation: dhoopTextReveal 5.2s ease forwards;
+}
+
+#dhoopIntro.intro-active .intro-loading span {
+    animation: dhoopLoading 4.8s linear forwards;
+}
+
+
+/* DHOOPMETER SCROLL THERMOMETER */
+
+#dhoopScrollMeter {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    width: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+
+#meterPercent {
+    color: #a43b34;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.mercury-scale {
+    position: relative;
+}
+
+.mercury-tube {
+    position: relative;
+    height: 260px;
+    max-height: 45vh;
+    width: 14px;
+    background: #fffdf7;
+    border: 2px solid #c7cbc1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#mercuryFill {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0%;
+    border-radius: 15px;
+    background: linear-gradient(
+        to top,
+        #b72e32,
+        #e2493e,
+        #f2a16d
+    );
+
+    transition: height 120ms ease-out;
+}
+
+.mercury-bulb {
+    height: 28px;
+    width: 28px;
+    margin-top: -8px;
+    z-index: 2;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #eb6257,
+        #b72e32
+    );
+
+    border: 3px solid #f6f2e7;
+    border-radius: 50%;
+    box-shadow: 0 3px 12px #b72e3233;
+}
+
+.meter-tick {
+    position: absolute;
+    right: -7px;
+    width: 5px;
+    height: 1px;
+    background: #a7afa5;
+}
+
+.tick-one { top: 25%; }
+.tick-two { top: 50%; }
+.tick-three { top: 75%; }
+
+#dhoopScrollMeter small {
+    margin-top: 8px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #647464;
+}
+
+@media (max-width: 600px) {
+
+    #dhoopScrollMeter {
+        right: 3px;
+        width: 22px;
+        opacity: 0.85;
+    }
+
+    .mercury-tube {
+        width: 6px;
+        height: 150px;
+    }
+
+    .mercury-bulb {
+        width: 16px;
+        height: 16px;
+    }
+
+    #meterPercent {
+        font-size: 9px;
+    }
+
+    #dhoopScrollMeter small {
+        display: none;
+    }
+
+}
+
+
+/* DHOOPMETER SCROLL EXPERIENCE V2 */
+
+body.dm-scroll-experience {
+    box-sizing: border-box;
+    padding-left: 155px;
+    padding-right: 25px;
+}
+
+/* Dedicated left-side thermometer */
+
+#dhoopScrollMeter {
+    position: fixed;
+    left: 25px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100px;
+    padding: 24px 10px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        160deg, #f6f3ea, #e9e6db
+    );
+
+    border: 1px solid #d8dacf;
+    border-radius: 55px;
+
+    box-shadow: 0 10px 35px #354c3810;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.dm-meter-brand {
+    color: #315a3d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+#dhoopScrollMeter #meterPercent {
+    color: #ab3d35;
+    font-size: 23px;
+    font-weight: 600;
+    margin: 18px 0;
+}
+
+.dm-meter-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.dm-meter-tube {
+    width: 24px;
+    height: 340px;
+    max-height: 45vh;
+    position: relative;
+
+    background: #fffdf7;
+
+    border: 2px solid #c8cbbf;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+#mercuryFill {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0%;
+
+    background: linear-gradient(
+        to top,
+        #a9242b,
+        #d84538,
+        #f4a96e
+    );
+
+    border-radius: 20px;
+    transition: height 180ms ease-out;
+}
+
+.dm-meter-labels {
+    height: 320px;
+    max-height: 42vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    color: #829083;
+    font-size: 10px;
+}
+
+.dm-meter-bulb {
+    width: 40px;
+    height: 40px;
+    margin-top: -10px;
+    margin-right: 20px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #e86a58,
+        #aa2930
+    );
+
+    border: 4px solid #eae7dc;
+
+    position: relative;
+    z-index: 2;
+}
+
+.dm-meter-caption {
+    margin-top: 16px;
+    color: #647464;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* Scroll-based atmospheric fog */
+
+.dm-fog-section {
+    position: relative;
+    isolation: isolate;
+    transition: box-shadow 700ms ease;
+}
+
+.dm-fog-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 8;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 30%,
+            #ffffff 0%,
+            #e0e7e9dc 35%,
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse at 85% 65%,
+            #ffffff 0%,
+            #d9e2e5db 45%,
+            transparent 80%
+        );
+
+    opacity: var(--dm-fog-opacity, 0);
+
+    transform: translateX(
+        var(--dm-fog-shift, 0%)
+    );
+
+    filter: blur(10px);
+
+    transition:
+        opacity 500ms ease,
+        transform 600ms ease;
+}
+
+.dm-clear-section {
+    box-shadow:
+        0 5px 28px rgba(204,165,79,0.09);
+}
+
+/* Keep controls clear when interacting */
+
+.dm-fog-section:focus-within::after,
+.dm-fog-section:hover::after {
+    opacity: 0;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1000px) {
+
+    body.dm-scroll-experience {
+        padding-left: 110px;
+        padding-right: 15px;
+    }
+
+    #dhoopScrollMeter {
+        left: 12px;
+        width: 78px;
+    }
+
+    .dm-meter-tube {
+        width: 19px;
+    }
+
+}
+
+/* Mobile: preserve usable dashboard width */
+
+@media (max-width: 600px) {
+
+    body.dm-scroll-experience {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #dhoopScrollMeter {
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 5px;
+        transform: none;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #e0ddd3;
+        z-index: 1000;
+    }
+
+    #dhoopScrollMeter .dm-meter-brand,
+    #dhoopScrollMeter #meterPercent,
+    .dm-meter-labels,
+    .dm-meter-bulb,
+    .dm-meter-caption {
+        display: none;
+    }
+
+    .dm-meter-body,
+    .dm-meter-tube {
+        width: 100%;
+        height: 5px;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    #mercuryFill {
+        height: 100% !important;
+        width: var(--dm-mobile-progress, 0%);
+        transition: width 180ms ease-out;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dm-fog-section::after {
+        display: none;
+    }
+
+    #mercuryFill {
+        transition: none;
+    }
+
+}
+
+
+/* TOP LEFT THERMOMETER POSITION */
+
+@media (min-width: 601px) {
+
+    #dhoopScrollMeter {
+        position: fixed;
+        top: 30px;
+        left: 25px;
+        right: auto;
+        bottom: auto;
+
+        transform: none;
+
+        width: 110px;
+        padding: 22px 12px;
+
+        max-height: calc(100vh - 60px);
+        box-sizing: border-box;
+    }
+
+    body.dm-scroll-experience {
+        padding-left: 160px;
+        padding-right: 25px;
+    }
+
+    .dm-meter-tube {
+        width: 27px;
+        height: 370px;
+        max-height: 45vh;
+    }
+
+    .dm-meter-labels {
+        height: 370px;
+        max-height: 45vh;
+    }
+
+    .dm-meter-bulb {
+        width: 44px;
+        height: 44px;
+    }
+
+    #dhoopScrollMeter #meterPercent {
+        font-size: 26px;
+    }
+}
+
+
+/* DHOOPMETER FINAL LEFT SIDE FIX */
+
+body.dm-scroll-experience {
+    box-sizing: border-box !important;
+    padding-left: 155px !important;
+    padding-right: 20px !important;
+}
+
+#dhoopScrollMeter {
+    position: fixed !important;
+
+    left: 20px !important;
+    right: auto !important;
+
+    top: 50% !important;
+    bottom: auto !important;
+
+    transform: translateY(-50%) !important;
+
+    width: 110px !important;
+    height: auto !important;
+
+    padding: 22px 10px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+
+    border: 1px solid #cbd0c4 !important;
+    border-radius: 55px !important;
+
+    background: linear-gradient(
+        145deg,
+        #faf7ef,
+        #e5e2d6
+    ) !important;
+
+    box-shadow: 0 12px 35px #354c3815;
+
+    z-index: 100 !important;
+}
+
+#dhoopScrollMeter .dm-meter-brand,
+#dhoopScrollMeter #meterPercent,
+#dhoopScrollMeter .dm-meter-caption,
+#dhoopScrollMeter .dm-meter-bulb {
+    display: block !important;
+}
+
+#dhoopScrollMeter .dm-meter-labels {
+    display: flex !important;
+    flex-direction: column !important;
+    height: min(380px, 48vh) !important;
+    max-height: none !important;
+}
+
+#dhoopScrollMeter .dm-meter-body {
+    display: flex !important;
+    flex-direction: row !important;
+    width: auto !important;
+    height: auto !important;
+    gap: 10px !important;
+}
+
+#dhoopScrollMeter .dm-meter-tube {
+    width: 28px !important;
+    height: min(380px, 48vh) !important;
+    max-height: none !important;
+    border: 2px solid #bdc4b8 !important;
+    border-radius: 30px !important;
+}
+
+#dhoopScrollMeter #mercuryFill {
+    width: 100% !important;
+    height: var(--dm-mobile-progress, 0%) !important;
+    bottom: 0 !important;
+    top: auto !important;
+    transition: height 180ms ease-out !important;
+}
+
+#dhoopScrollMeter .dm-meter-bulb {
+    width: 46px !important;
+    height: 46px !important;
+}
+
+#dhoopScrollMeter #meterPercent {
+    font-size: 27px !important;
+    margin: 16px 0 !important;
+}
+
+/* DARKER AND MORE VISIBLE FOG */
+
+.dm-fog-section::after {
+    background:
+        radial-gradient(
+            ellipse at 10% 35%,
+            #929fa8 0%,
+            #b5c1c9ee 35%,
+            transparent 80%
+        ),
+        radial-gradient(
+            ellipse at 85% 60%,
+            #8598a3 0%,
+            #aab8c1ee 45%,
+            transparent 85%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            #c3cdd3 0%,
+            transparent 75%
+        ) !important;
+
+    filter: blur(8px) !important;
+
+    transition:
+        opacity 650ms ease,
+        transform 750ms ease !important;
+}
+
+/* Keep vertical orientation on smaller screens */
+
+@media (max-width: 700px) {
+
+    body.dm-scroll-experience {
+        padding-left: 85px !important;
+        padding-right: 8px !important;
+    }
+
+    #dhoopScrollMeter {
+        left: 6px !important;
+        width: 65px !important;
+        padding: 15px 4px !important;
+    }
+
+    #dhoopScrollMeter .dm-meter-tube {
+        width: 17px !important;
+        height: 36vh !important;
+    }
+
+    #dhoopScrollMeter .dm-meter-labels {
+        height: 36vh !important;
+        font-size: 8px !important;
+    }
+
+    #dhoopScrollMeter .dm-meter-bulb {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    #dhoopScrollMeter #meterPercent {
+        font-size: 17px !important;
+    }
+}
+
+
+/* MINIMAL DHOOPMETER THERMOMETER */
+
+body.dm-scroll-experience {
+    padding-left: 38px !important;
+    padding-right: 15px !important;
+}
+
+#dhoopScrollMeter {
+    left: 12px !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+
+    width: 20px !important;
+    height: auto !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    opacity: 0.9 !important;
+}
+
+#dhoopScrollMeter .dm-meter-brand,
+#dhoopScrollMeter .dm-meter-labels,
+#dhoopScrollMeter .dm-meter-caption {
+    display: none !important;
+}
+
+#dhoopScrollMeter #meterPercent {
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    margin: 0 0 10px !important;
+    color: #ad4941 !important;
+}
+
+#dhoopScrollMeter .dm-meter-body {
+    gap: 0 !important;
+}
+
+#dhoopScrollMeter .dm-meter-tube {
+    width: 9px !important;
+    height: 300px !important;
+    max-height: 40vh !important;
+
+    background: #e4dfd6 !important;
+    border: 1px solid #d5d0c7 !important;
+    border-radius: 20px !important;
+}
+
+#dhoopScrollMeter #mercuryFill {
+    background: linear-gradient(
+        to top,
+        #b93636,
+        #e77c59
+    ) !important;
+
+    width: 100% !important;
+    border-radius: 20px !important;
+}
+
+#dhoopScrollMeter .dm-meter-bulb {
+    width: 15px !important;
+    height: 15px !important;
+    margin: -4px 0 0 !important;
+    border: 2px solid #f6f2e7 !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 700px) {
+
+    body.dm-scroll-experience {
+        padding-left: 22px !important;
+        padding-right: 5px !important;
+    }
+
+    #dhoopScrollMeter {
+        left: 3px !important;
+        width: 14px !important;
+    }
+
+    #dhoopScrollMeter .dm-meter-tube {
+        width: 6px !important;
+        height: 220px !important;
+    }
+
+    #dhoopScrollMeter .dm-meter-bulb {
+        width: 11px !important;
+        height: 11px !important;
+    }
+
+    #dhoopScrollMeter #meterPercent {
+        font-size: 8px !important;
+    }
+}
+
+
+#chatLauncher {
+    width: 65px !important;
+    height: 65px !important;
+    border-radius: 50% !important;
+    background: #315a3d !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 5px 24px #315a3d44 !important;
+    transition: transform 250ms ease;
+}
+
+#chatLauncher:hover {
+    transform: scale(1.08);
+}
+
+
+/* Hide manual listen buttons */
+
+#chatMessages button {
+    display: none !important;
+}
+
+
+/* ENHANCED SUN CHATBOT ANIMATION */
+
+#chatLauncher {
+    isolation: isolate;
+    overflow: visible !important;
+
+    animation: dhoopVisibleGlow
+        2.4s ease-in-out infinite !important;
+}
+
+#chatLauncher::before,
+#chatLauncher::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #e8b34c;
+    border-radius: 50%;
+    pointer-events: none;
+
+    animation: dhoopPulseRing
+        2.4s ease-out infinite;
+}
+
+#chatLauncher::after {
+    animation-delay: 1.2s;
+}
+
+#chatLauncher svg > g:first-child {
+    transform-origin: 50% 50%;
+    transform-box: view-box;
+
+    animation: dhoopSunRotate
+        7s linear infinite !important;
+}
+
+#chatLauncher svg > path {
+    animation: dhoopVisibleShine
+        2.4s ease-in-out infinite !important;
+}
+
+@keyframes dhoopVisibleGlow {
+
+    0%, 100% {
+        transform: scale(1);
+
+        box-shadow:
+            0 0 12px 3px #efbb5b77,
+            0 5px 20px #315a3d33;
+    }
+
+    50% {
+        transform: scale(1.07);
+
+        box-shadow:
+            0 0 35px 12px #efbb5baa,
+            0 5px 20px #315a3d33;
+    }
+}
+
+@keyframes dhoopPulseRing {
+
+    0% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: scale(1.65);
+        opacity: 0;
+    }
+}
+
+@keyframes dhoopVisibleShine {
+
+    0%, 100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #chatLauncher,
+    #chatLauncher::before,
+    #chatLauncher::after,
+    #chatLauncher svg * {
+        animation: none !important;
+    }
+
+    #chatLauncher::before,
+    #chatLauncher::after {
+        display: none;
+    }
+}
+
+
+/* DHOOP AI TYPEWRITER BUBBLE */
+
+#dhoopTypewriter {
+    position: fixed;
+    z-index: 999;
+    min-width: 240px;
+    padding: 12px 16px;
+
+    background: #fffdf7;
+    color: #315a3d;
+
+    border: 1px solid #d8dfd0;
+    border-radius: 20px 20px 4px 20px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+
+    box-shadow: 0 5px 20px #315a3d15;
+    cursor: pointer;
+}
+
+#dhoopTypewriter[hidden] {
+    display: none !important;
+}
+
+.dhoopTypingCursor {
+    color: #d6a347;
+    font-weight: bold;
+    animation: dhoopCursorBlink 0.8s infinite;
+}
+
+@keyframes dhoopCursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    #dhoopTypewriter {
+        min-width: 125px;
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dhoopTypingCursor {
+        animation: none;
+    }
+}
+
+
+/* MULTIDIRECTIONAL NATURAL FOG V9 */
+
+/* Disable previous single-direction fog */
+
+.dm-fog-section::after {
+    display: none !important;
+}
+
+.dm-natural-fog {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.dm-natural-fog .dm-mist {
+    position: absolute;
+    inset: -15%;
+
+    background-image: url("/fog_texture.svg");
+    background-repeat: repeat;
+    background-size: 130% 140%;
+
+    opacity: var(--fog-density, 0);
+
+    filter: blur(3px);
+
+    pointer-events: none;
+
+    transition:
+        transform 850ms cubic-bezier(.16,1,.3,1),
+        opacity 750ms ease-out;
+
+    will-change: transform, opacity;
+}
+
+/* Left-moving fog */
+
+.dm-natural-fog .mist-left {
+
+    background-position: 10% 30%;
+
+    mask-image: linear-gradient(
+        to right, black 25%, transparent 85%
+    );
+
+    transform: translate(
+        var(--fog-left, 0%),
+        -10%
+    );
+
+    animation: dmWindLeft 12s ease-in-out infinite alternate;
+}
+
+/* Right-moving fog */
+
+.dm-natural-fog .mist-right {
+
+    background-position: 90% 60%;
+
+    mask-image: linear-gradient(
+        to left, black 25%, transparent 85%
+    );
+
+    transform: translate(
+        var(--fog-right, 0%),
+        8%
+    );
+
+    animation: dmWindRight 15s ease-in-out infinite alternate;
+}
+
+/* Rising fog */
+
+.dm-natural-fog .mist-up {
+
+    background-position: 35% 10%;
+
+    mask-image: linear-gradient(
+        to bottom, black 20%, transparent 80%
+    );
+
+    transform: translate(
+        var(--fog-diagonal, 0%),
+        var(--fog-up, 0%)
+    );
+
+    animation: dmWindUp 17s ease-in-out infinite alternate;
+}
+
+/* Descending fog */
+
+.dm-natural-fog .mist-down {
+
+    background-position: 60% 90%;
+
+    mask-image: linear-gradient(
+        to top, black 20%, transparent 80%
+    );
+
+    transform: translate(
+        calc(0% - var(--fog-diagonal, 0%)),
+        var(--fog-down, 0%)
+    );
+
+    animation: dmWindDown 19s ease-in-out infinite alternate;
+}
+
+/* Independent atmospheric movement */
+
+@keyframes dmWindLeft {
+    from { background-position: 10% 30%; }
+    to   { background-position: 65% 55%; }
+}
+
+@keyframes dmWindRight {
+    from { background-position: 90% 60%; }
+    to   { background-position: 25% 35%; }
+}
+
+@keyframes dmWindUp {
+    from { background-position: 35% 10%; }
+    to   { background-position: 50% 85%; }
+}
+
+@keyframes dmWindDown {
+    from { background-position: 60% 90%; }
+    to   { background-position: 30% 15%; }
+}
+
+/* Keep controls readable while interacting */
+
+.dm-fog-section:focus-within .dm-natural-fog,
+.dm-fog-section:hover .dm-natural-fog {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dm-natural-fog {
+        display: none !important;
+    }
+}
+
+
+/* ALTERNATING NATURAL FOG V10 */
+
+.dm-fog-section::after,
+.dm-natural-fog {
+    display: none !important;
+}
+
+.dm-fog-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.dm-alternate-fog {
+    position: absolute;
+    inset: -15%;
+    z-index: 8;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 60%,
+            #9daeb8 0%,
+            #c5cfd5 35%,
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse at 85% 25%,
+            #aab9c2 0%,
+            #e1e7eb 40%,
+            transparent 80%
+        ),
+        radial-gradient(
+            ellipse at 50% 85%,
+            #b3c1ca 0%,
+            #d2dbe0 45%,
+            transparent 80%
+        ),
+        #cbd5da;
+
+    filter: blur(12px);
+
+    transition:
+        transform 750ms cubic-bezier(.16,1,.3,1),
+        opacity 650ms ease-out;
+
+    will-change: transform, opacity;
+}
+
+.dm-fog-texture {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("/fog_texture.svg");
+    background-size: 160% 150%;
+    background-repeat: repeat;
+
+    opacity: 0.7;
+
+    animation: dmNaturalWind
+        12s ease-in-out infinite alternate;
+}
+
+@keyframes dmNaturalWind {
+    from {
+        background-position: 0% 20%;
+    }
+    to {
+        background-position: 100% 65%;
+    }
+}
+
+.dm-fog-section:focus-within .dm-alternate-fog {
+    opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dm-alternate-fog {
+        display: none !important;
+    }
+}
+
+
+/* DHOOPMETER 2.0 NAVIGATION */
+
+#dhoopNavigation {
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 18px auto 28px;
+    padding: 6px;
+
+    background: rgba(248, 246, 238, 0.95);
+
+    backdrop-filter: blur(16px);
+
+    border: 1px solid #d7ded0;
+    border-radius: 40px;
+
+    box-shadow: 0 6px 25px #315a3d12;
+}
+
+#dhoopNavigation .dm-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 25px;
+
+    border: 0;
+    border-radius: 30px;
+
+    background: transparent;
+    color: #647464;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 250ms ease,
+        color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+#dhoopNavigation .dm-tab svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+#dhoopNavigation .dm-tab.active {
+    background: #315a3d;
+    color: #ffffff;
+
+    box-shadow: 0 4px 12px #315a3d22;
+}
+
+#dhoopNavigation .dm-tab:not(.active):hover {
+    background: #e7ecdf;
+}
+
+body .dm-tab-hidden {
+    display: none !important;
+}
+
+/* Override previous forced panel visibility */
+
+body #simulationPanel.dm-tab-hidden,
+body #forecastPanel.dm-tab-hidden,
+body #locationPanel.dm-tab-hidden,
+body #weatherWarnings.dm-tab-hidden {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    #dhoopNavigation {
+        width: 100%;
+        box-sizing: border-box;
+        gap: 3px;
+        padding: 4px;
+        border-radius: 25px;
+    }
+
+    #dhoopNavigation .dm-tab {
+        flex: 1;
+        font-size: 11px;
+        padding: 11px 7px;
+        gap: 5px;
+    }
+
+    #dhoopNavigation .dm-tab svg {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #dhoopNavigation .dm-tab {
+        transition: none;
+    }
+}
+
+
+/* INDIA DATASET VISUALIZATIONS */
+
+.india-panel {
+    padding: 24px;
+    margin: 20px 0;
+}
+
+.india-panel label {
+    display: block;
+    margin: 15px 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.india-panel input,
+.india-panel select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #d4ddce;
+    border-radius: 10px;
+    background: #fffdf7;
+    color: #315a3d;
+}
+
+.india-forecast-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e2e6dc;
+    padding: 15px 0;
+}
+
+.india-forecast-row p {
+    font-size: 12px;
+    margin: 6px 0;
+    color: #65766c;
+}
+
+.india-verdict {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #e4e6e0;
+}
+
+.india-verdict.go {
+    background: #dcebd3;
+    color: #315a3d;
+}
+
+.india-verdict.wait {
+    background: #f5e9c6;
+    color: #96701e;
+}
+
+.india-verdict.skip {
+    background: #f0d8d4;
+    color: #a7443b;
+}
+
+.india-hourly-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 155px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.india-hour-item {
+    min-width: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.india-hour-column {
+    width: 85%;
+    border-radius: 5px 5px 0 0;
+    background: #aeb7ad;
+}
+
+.india-hour-column.go {
+    background: #78986e;
+}
+
+.india-hour-column.wait {
+    background: #deb65f;
+}
+
+.india-hour-column.skip {
+    background: #c88175;
+}
+
+.india-hour-item small {
+    font-size: 9px;
+}
+
+.india-bar-row {
+    margin: 14px 0;
+    font-size: 12px;
+}
+
+.india-bar-track {
+    height: 10px;
+    background: #e6e9df;
+    border-radius: 20px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.india-bar-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #a7bb99, #527d50
+    );
+    border-radius: 20px;
+}
+
+#indiaStats {
+    background: #e1ead8;
+    color: #315a3d;
+    padding: 18px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+#indiaForecastStatus {
+    font-size: 12px;
+    color: #65766c;
+    margin: 15px 0;
+}
+
+
+/* CENTRAL REGIONAL DATA EXPERIENCE */
+
+body #forecastPanel,
+body #weatherWarnings {
+    display: none !important;
+}
+
+#regionWeatherMetrics,
+#indiaRegionalMetrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.region-metric {
+    background: #edf0e5;
+    border: 1px solid #dbe2d4;
+    border-radius: 13px;
+    padding: 16px;
+}
+
+.region-metric small {
+    font-size: 11px;
+    color: #65766c;
+}
+
+.region-metric h3 {
+    margin: 10px 0 0;
+    color: #315a3d;
+    font-size: 22px;
+}
+
+.region-warning {
+    background: #f5e9cf;
+    border-left: 3px solid #c99b46;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+}
+
+.region-warning p {
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+@media(max-width:600px) {
+    #indiaRegionalMetrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* COMPACT LAUNDRY PROTECTION */
+
+.dm-unnecessary-alert-control {
+    display: none !important;
+}
+
+
+#dhoopPermission {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: min(300px, 85vw);
+    padding: 20px;
+    border: 1px solid #d8dfcf;
+    border-radius: 18px;
+    background: #faf9f1;
+    color: #315a3d;
+    box-shadow: 0 8px 30px #0002;
+    z-index: 99999;
+}
+
+#dhoopPermission p {
+    font-size: 13px;
+}
+
+#dhoopPermission button {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+#allowLaundryNotifications {
+    background: #315a3d;
+    color: white;
+}
+
+#laterLaundryNotifications {
+    background: #e6e9df;
+    color: #315a3d;
+}
+
+
+/* CLEAN DASHBOARD V2 */
+
+#smartAlertPanel,
+#smartProtectionPanel,
+#laundryProtectionPanel,
+#dhoopPermission {
+    display: none !important;
+}
+
+.dm-hidden-control {
+    display: none !important;
+}
+
