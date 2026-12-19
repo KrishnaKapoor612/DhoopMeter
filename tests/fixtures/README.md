@@ -1,0 +1,1 @@
+regional_sample.json contains synthetic 2035 forecast rows for two fictitious test locations. The fixture is not actual weather or part of the 500-city dataset. Tests freeze time for deterministic planner/warning behavior.
