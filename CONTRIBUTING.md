@@ -1,0 +1,2 @@
+# Contributing
+Create a branch and use the documented Python environment. Keep changes small. Test changes in core, API, data and cloud modules with offline mocks; browser tests use Playwright Chromium. Record actual results. Update docs and diagrams with implemented behavior, not speculative claims. Do not commit secrets, private data or personal email. Report vulnerabilities privately. Distinguish imported prototype code from new development.
