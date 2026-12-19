@@ -1,0 +1,96 @@
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+const chatSend = document.getElementById("chatSend");
+
+let currentAudio;
+
+async function speakAI(text) {
+    const response = await fetch("/api/speak", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            text: text.slice(0, 2000),
+            lang: hi ? "hi" : "en"
+        })
+    });
+
+    if (!response.ok) throw Error("Voice unavailable");
+
+    const result = await response.json();
+
+    if (currentAudio) currentAudio.pause();
+
+    currentAudio = new Audio(
+        "data:audio/mpeg;base64," + result.audio
+    );
+
+    await currentAudio.play();
+}
+
+function addMessage(text, role) {
+    const el = document.createElement("div");
+    el.className = "ai-message " + role + "-message";
+
+    const content = document.createElement("div");
+    content.textContent = text;
+    el.appendChild(content);
+
+    if (role === "bot") {
+        const button = document.createElement("button");
+        button.textContent = "▶ Listen";
+        button.className = "ai-listen";
+
+        button.onclick = async () => {
+            button.disabled = true;
+            try {
+                await speakAI(text);
+            } catch(e) {
+                button.textContent = "Retry voice";
+            } finally {
+                button.disabled = false;
+            }
+        };
+
+        el.appendChild(button);
+    }
+
+    chatMessages.appendChild(el);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+chatForm.onsubmit = async (e) => {
+    e.preventDefault();
+
+    const message = chatInput.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user");
+
+    chatInput.value = "";
+    chatSend.disabled = true;
+    chatSend.textContent = "...";
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({message})
+        });
+
+        if (!response.ok) throw Error();
+
+        const result = await response.json();
+
+        addMessage(result.reply, "bot");
+
+    } catch(e) {
+        addMessage(
+            "AI assistant unavailable. Please try again.",
+            "error"
+        );
+    } finally {
+        chatSend.disabled = false;
+        chatSend.textContent = "Send";
+    }
+};

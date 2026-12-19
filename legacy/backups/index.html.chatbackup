@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DhoopMeter</title><link rel="stylesheet" href="style.css"><main><header><div class="brand">â˜€ DhoopMeter<small>YOUR WINTER LAUNDRY COMPANION</small></div><button id="demoToggle" aria-pressed="false">Demo OFF</button><button id="lang">à¤¹à¤¿à¤¨à¥à¤¦à¥€</button></header><div class="intro"><span id="mode">DEMO Â· SIMULATED TERRACE</span><h1 id="hello">A little sunshine goes a long way.</h1><p id="sub">Know when to wash, before you wash.</p></div><section class="hero" id="hero"><div id="verdict" class="tag">â€”</div><h2 id="advice">Loadingâ€¦</h2><div class="finish"><div><small id="drylabel">ESTIMATED DRY-BY</small><strong id="finish">â€”</strong><span id="duration"></span></div><button id="voice">â–¶ Listen</button></div></section><p id="warning" hidden></p><section><h3 id="loadlabel">What are you washing?</h3><div class="choices" id="loads"><button data-fabric="daily">ðŸ‘• Daily wear</button><button data-fabric="sweater">ðŸ§¶ Sweaters</button><button data-fabric="razai">â–¤ Heavy razai</button></div></section><section><h3 id="readinglabel">Your terrace readings</h3><div class="metrics" id="metrics"></div></section><section class="panel" id="simulationPanel" hidden><h3 id="simlabel">Try a winter morning</h3><p id="simtext">Simulated sensor data Â· 9:30 AM IST</p><div class="choices" id="scenes"><button data-scenario="sunny">â˜€ Sunny</button><button data-scenario="foggy">â‰‹ Foggy</button><button data-scenario="smoggy">â˜ Smoggy</button></div><details><summary>How the estimate works</summary><p id="details"></p>VPD-based heuristic, not a verified physical model. The Â±1 hour margin is illustrative, not a validated confidence interval.</details></section>
+<section class="panel" id="forecastPanel">
+    <h3 id="plannerTitle">Your 7-day laundry planner</h3>
+    <p id="forecastSource">Regional weather forecast Â· Patiala</p>
+    <div id="bestWindow">Loading forecast...</div>
+    <div id="weeklyPlanner"></div>
+    <details>
+        <summary id="hourlyTitle">Hourly weather report</summary>
+        <div id="hourlyWeather"></div>
+    </details>
+    <p id="forecastNote"></p>
+</section>
+<footer>Made for Bharat Â· DhoopMeter <span id="status"></span></footer></main><script src="demo.js"></script><script src="app.js"></script><script src="planner.js"></script></html>
+<section class="panel" id="aiPanel">
+  <h3>Ask DhoopMeter AI</h3>
+  <p class="ai-sub">Your personal laundry assistant</p>
+
+  <div id="chatMessages" aria-live="polite">
+    <div class="ai-message bot-message">
+      Namaste! How can I help with your laundry today?
+    </div>
+  </div>
+
+  <form id="chatForm">
+    <input id="chatInput"
+           maxlength="500"
+           placeholder="Ask about your laundry..."
+           autocomplete="off"
+           required>
+    <button id="chatSend" type="submit">Send</button>
+  </form>
+
+  <small>Powered by Amazon Bedrock, Strands and Polly</small>
+</section>
+
+<script src="chat.js"></script>

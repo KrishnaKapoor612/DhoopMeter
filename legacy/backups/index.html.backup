@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DhoopMeter</title><link rel="stylesheet" href="style.css"><main><header><div class="brand">☀ DhoopMeter<small>YOUR WINTER LAUNDRY COMPANION</small></div><button id="demoToggle" aria-pressed="false">Demo OFF</button><button id="lang">हिन्दी</button></header><div class="intro"><span id="mode">DEMO · SIMULATED TERRACE</span><h1 id="hello">A little sunshine goes a long way.</h1><p id="sub">Know when to wash, before you wash.</p></div><section class="hero" id="hero"><div id="verdict" class="tag">—</div><h2 id="advice">Loading…</h2><div class="finish"><div><small id="drylabel">ESTIMATED DRY-BY</small><strong id="finish">—</strong><span id="duration"></span></div><button id="voice">▶ Listen</button></div></section><p id="warning" hidden></p><section><h3 id="loadlabel">What are you washing?</h3><div class="choices" id="loads"><button data-fabric="daily">👕 Daily wear</button><button data-fabric="sweater">🧶 Sweaters</button><button data-fabric="razai">▤ Heavy razai</button></div></section><section><h3 id="readinglabel">Your terrace readings</h3><div class="metrics" id="metrics"></div></section><section class="panel" id="simulationPanel" hidden><h3 id="simlabel">Try a winter morning</h3><p id="simtext">Simulated sensor data · 9:30 AM IST</p><div class="choices" id="scenes"><button data-scenario="sunny">☀ Sunny</button><button data-scenario="foggy">≋ Foggy</button><button data-scenario="smoggy">☁ Smoggy</button></div><details><summary>How the estimate works</summary><p id="details"></p>VPD-based heuristic, not a verified physical model. The ±1 hour margin is illustrative, not a validated confidence interval.</details></section>
+<section class="panel" id="forecastPanel">
+    <h3 id="plannerTitle">Your 7-day laundry planner</h3>
+    <p id="forecastSource">Regional weather forecast · Patiala</p>
+    <div id="bestWindow">Loading forecast...</div>
+    <div id="weeklyPlanner"></div>
+    <details>
+        <summary id="hourlyTitle">Hourly weather report</summary>
+        <div id="hourlyWeather"></div>
+    </details>
+    <p id="forecastNote"></p>
+</section>
+<footer>Made for Bharat · DhoopMeter <span id="status"></span></footer></main><script src="demo.js"></script><script src="app.js"></script><script src="planner.js"></script></html>

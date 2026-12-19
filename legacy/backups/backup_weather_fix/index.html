@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DhoopMeter</title><link rel="stylesheet" href="style.css"><main><header><div class="brand">&#9728; DhoopMeter<small>YOUR WINTER LAUNDRY COMPANION</small></div><button id="demoToggle" aria-pressed="false">Demo OFF</button><button id="lang">à¤¹à¤¿à¤¨à¥à¤¦à¥€</button></header><div class="intro"><span id="mode">DEMO Â· SIMULATED TERRACE</span><h1 id="hello">A little sunshine goes a long way.</h1><p id="sub">Know when to wash, before you wash.</p></div><section class="hero" id="hero"><div id="verdict" class="tag">â€”</div><h2 id="advice">Loadingâ€¦</h2><div class="finish"><div><small id="drylabel">ESTIMATED DRY-BY</small><strong id="finish">â€”</strong><span id="duration"></span></div><button id="voice">â–¶ Listen</button></div></section><p id="warning" hidden></p><section><h3 id="loadlabel">What are you washing?</h3><div class="choices" id="loads"><button data-fabric="daily">ðŸ‘• Daily wear</button><button data-fabric="sweater">ðŸ§¶ Sweaters</button><button data-fabric="razai">â–¤ Heavy razai</button></div></section><section><h3 id="readinglabel">Your terrace readings</h3><div class="metrics" id="metrics"></div></section><section class="panel" id="simulationPanel" hidden><h3 id="simlabel">Try a winter morning</h3><p id="simtext">Simulated sensor data Â· 9:30 AM IST</p><div class="choices" id="scenes"><button data-scenario="sunny">Sunny</button><button data-scenario="foggy">Foggy</button><button data-scenario="smoggy">Smoggy</button></div><details><summary>How the estimate works</summary><p id="details"></p>VPD-based heuristic, not a verified physical model. The Â±1 hour margin is illustrative, not a validated confidence interval.</details></section>
+<section class="panel" id="forecastPanel">
+    <h3 id="plannerTitle">Your 7-day laundry planner</h3>
+    <p id="forecastSource">Regional weather forecast Â· Patiala</p>
+    <div id="bestWindow">Loading forecast...</div>
+    <div id="weeklyPlanner"></div>
+    <details>
+        <summary id="hourlyTitle">Hourly weather report</summary>
+        <div id="hourlyWeather"></div>
+    </details>
+    <p id="forecastNote"></p>
+</section>
+<footer>Made for Bharat Â· DhoopMeter <span id="status"></span></footer></main><script src="demo.js"></script><script src="app.js"></script><script src="planner.js"></script></html>
+
+<button id="chatLauncher" type="button"
+        aria-label="Open AI assistant"
+        aria-expanded="false">
+    <svg width="26" height="26" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="1.8">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+        8.5 8.5 0 0 1-7.6 4.7
+        8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+        a8.4 8.4 0 0 1-.9-3.8
+        A8.5 8.5 0 0 1 12.5 3h.5
+        a8.5 8.5 0 0 1 8 8v.5z"/>
+    </svg>
+</button>
+
+<section class="panel chat-popup" id="aiPanel" hidden>
+<button id="chatExpand" type="button" title="Expand chat" aria-label="Expand chat">&#10530;</button><button id="chatClose" type="button"
+        aria-label="Close chat">&times;</button>
+
+  <h3>Ask DhoopMeter AI</h3>
+  <p class="ai-sub">Your personal laundry assistant</p>
+
+  <div id="chatMessages" aria-live="polite">
+    <div class="ai-message bot-message">
+      Namaste! How can I help with your laundry today?
+    </div>
+  </div>
+
+  <form id="chatForm">
+    <textarea id="chatInput"
+        maxlength="500"
+        rows="3"
+        placeholder="Ask me anything about your laundry..."
+        required></textarea>
+    <button id="micBtn" type="button" aria-label="Voice input" title="Speak">&#127908;</button><button id="chatSend" type="submit">Send</button>
+  </form>
+
+  <small>Powered by Amazon Bedrock, Strands and Polly</small>
+</section>
+
+<script src="chat.js"></script>
+
+<script src="laundry.js"></script>
+<script src="cloud_demo.js"></script>
+
+
+
+<script src="analytics.js"></script>
+
+<script src="weekly_graph.js"></script><script src="score.js"></script>
+<script src="smart_alert.js"></script>
+<script src="notification.js"></script>
+<script src="rain_demo.js"></script>
+
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="location.js"></script>
+<script src="location_map.js"></script>
+
+
+
+
+
+<script src="/intro.js?v=2"></script>
+
+
+
+<script src="/scroll_meter.js?v=4"></script>
+<script id="dhoop-footer-cleanup">
+(function () {
+
+    function cleanFooter() {
+
+        document.querySelectorAll("footer").forEach(el => {
+            el.textContent = "Made for Bharat \u00b7 DhoopMeter";
+        });
+
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
+
+        let node;
+
+        while (node = walker.nextNode()) {
+
+            if (node.parentElement.closest("script, style, textarea, pre, code")) {
+                continue;
+            }
+
+            node.nodeValue = node.nodeValue
+                .replace(/(?:\\+n\s*)+/g, "")
+                .replace(/Experimental regional forecast[.]?/gi, "")
+                .replace(/Actual terrace conditions? may differ[.]?/gi, "");
+        }
+    }
+
+    window.addEventListener("load", () => {
+
+        cleanFooter();
+
+        setTimeout(cleanFooter, 1500);
+        setTimeout(cleanFooter, 4000);
+
+    });
+
+})();
+</script>
+
+<script src="/india_data.js?v=10"></script>
+<script src="/tabs.js?v=1"></script>
