@@ -1,0 +1,85 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: http://localhost:8000
+Resources:
+  Readings:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: device_id, AttributeType: S}
+        - {AttributeName: timestamp, AttributeType: S}
+      KeySchema:
+        - {AttributeName: device_id, KeyType: HASH}
+        - {AttributeName: timestamp, KeyType: RANGE}
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Auth:
+        DefaultAuthorizer: AWS_IAM
+        EnableIamAuthorizer: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowMethods: [GET]
+  Engine:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda_src/
+      Handler: src.api.backend.handler
+      Runtime: python3.12
+      Timeout: 28
+      Environment:
+        Variables:
+          TABLE: !Ref Readings
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref Readings
+        - Statement:
+            - Effect: Allow
+              Action: polly:SynthesizeSpeech
+              Resource: '*'
+      Events:
+        State:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /api/state
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        Forecast:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /api/forecast
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        Voice:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: /api/voice, Method: GET}
+  Rule:
+    Type: AWS::IoT::TopicRule
+    Properties:
+      TopicRulePayload:
+        AwsIotSqlVersion: '2016-03-23'
+        Sql: "SELECT * FROM 'dhoop/terrace-01/telemetry'"
+        Actions:
+          - Lambda:
+              FunctionArn: !GetAtt Engine.Arn
+  Permission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Engine
+      Principal: iot.amazonaws.com
+      SourceArn: !GetAtt Rule.Arn
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
